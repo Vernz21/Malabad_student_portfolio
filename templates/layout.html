@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{% block title %}Student Portfolio{% endblock %}</title>
+
+    <!-- main stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+</head>
+<body class="app-root">
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="{{ url_for('home') }}">
+                <div class="brand-inner">
+                    <span class="brand-mark">SP</span>
+                    <div class="brand-text">
+                        <strong>VA</strong><small>Portfolio</small>
+                    </div>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                {% if current_user.is_authenticated %}
+                    {% if current_user.is_admin %}
+                        <a href="{{ url_for('admin_dashboard') }}" class="nav-item">Admin</a>
+                    {% endif %}
+                    <a class="nav-item" href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a class="nav-item" href="{{ url_for('projects') }}">Projects</a>
+                    <a class="nav-item" href="{{ url_for('profile') }}">Profile</a>
+                    <a class="nav-item" href="{{ url_for('logout') }}">Logout</a>
+                {% else %}
+                    <a class="nav-item" href="{{ url_for('login') }}">Login</a>
+                    <a class="nav-item" href="{{ url_for('register') }}">Register</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <!-- Flash messages -->
+    <div class="flash-wrap">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for cat, msg in messages %}
+                    <div class="flash flash-{{ cat }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <main class="main-container">
+        <div class="page-content">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+
+</body>
+</html>

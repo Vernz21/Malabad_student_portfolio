@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block title %}Profile — {{ current_user.username }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h3>Profile</h3>
+    <form method="POST" class="stack">
+        <label>Username</label>
+        <input type="text" name="username" value="{{ current_user.username }}" class="field-input">
+
+        <label>Course</label>
+        <input type="text" name="course" value="{{ current_user.course }}" class="field-input">
+
+        <label>Bio</label>
+        <textarea name="bio" class="field-input">{{ current_user.bio }}</textarea>
+
+        <button class="btn btn-primary" type="submit">Save</button>
+    </form>
+    <p class="muted">Public link: <a href="{{ url_for('public_portfolio', username=current_user.username) }}" target="_blank">{{ url_for('public_portfolio', username=current_user.username, _external=true) }}</a></p>
+</div>
+{% endblock %}
